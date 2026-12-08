@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><title>建築環境工学 一問一答</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2f6f8f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="環境工学">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+html{-webkit-text-size-adjust:100%}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Shippori+Mincho:wght@600;800&display=swap">
+<style>
+/* Layout: one centered study column — header, controls, a single large card, then grade buttons. */
+:root {
+  --bg: #eef1f3;
+  --surface: #ffffff;
+  --ink: #1c2630;
+  --muted: #5d6b77;
+  --line: #d3dade;
+  --accent: #2f6f8f;
+  --accent-soft: #dcebf2;
+  --good: #2e7d4f;
+  --good-soft: #e0f1e6;
+  --bad: #b4473a;
+  --bad-soft: #f6e2df;
+  --warn: #a8660b;
+  --warn-soft: #fbf0dc;
+  --f-display: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --f-body: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #131a20; --surface: #1c252d; --ink: #e4eaee; --muted: #93a2ad; --line: #2e3a44;
+    --accent: #7fb8d4; --accent-soft: #1f3440; --good: #6cc192; --good-soft: #1b3326;
+    --bad: #e58a7e; --bad-soft: #3a221f; --warn: #e0a85a; --warn-soft: #362a17; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #131a20; --surface: #1c252d; --ink: #e4eaee; --muted: #93a2ad; --line: #2e3a44;
+  --accent: #7fb8d4; --accent-soft: #1f3440; --good: #6cc192; --good-soft: #1b3326;
+  --bad: #e58a7e; --bad-soft: #3a221f; --warn: #e0a85a; --warn-soft: #362a17; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.7;
+}
+.wrap {
+  max-width: 760px; margin: 0 auto;
+  padding-block: 24px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 18px;
+}
+header h1 {
+  font-family: var(--f-display); font-weight: 800; font-size: clamp(1.5rem, 4vw, 2rem);
+  margin: 0; letter-spacing: .02em; text-wrap: balance;
+}
+header p { margin: 2px 0 0; color: var(--muted); font-size: .9rem; }
+.tabs { display: flex; gap: 6px; border-bottom: 1px solid var(--line); }
+.tab {
+  font: inherit; font-weight: 500; background: none; border: 0; color: var(--muted);
+  padding: 8px 14px; border-bottom: 2px solid transparent; cursor: pointer; margin-bottom: -1px;
+}
+.tab[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+.controls { display: flex; flex-direction: column; gap: 10px; }
+.row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.row .lbl { font-size: .75rem; color: var(--muted); letter-spacing: .08em; width: 4.5em; flex-shrink: 0; }
+.chip {
+  font: inherit; font-size: .85rem; padding: 4px 12px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer;
+}
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.progress { display: flex; align-items: center; gap: 12px; font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.bar { flex: 1; height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+.bar > i { display: block; height: 100%; background: var(--accent); width: 0; transition: width .2s; }
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+  padding: 28px 24px; min-height: 260px; display: flex; flex-direction: column; gap: 18px;
+}
+.card .meta { display: flex; justify-content: space-between; font-size: .75rem; color: var(--muted); letter-spacing: .06em; }
+.status { padding: 0 8px; border-radius: 999px; }
+.status.ok { background: var(--good-soft); color: var(--good); }
+.status.ng { background: var(--bad-soft); color: var(--bad); }
+.q { font-family: var(--f-display); font-weight: 800; font-size: clamp(1.4rem, 4.5vw, 1.9rem); line-height: 1.45; white-space: pre-wrap; min-width: 0; overflow-wrap: anywhere; }
+.q.long { font-family: var(--f-body); font-weight: 500; font-size: 1.05rem; line-height: 1.8; }
+.a {
+  border-top: 1px dashed var(--line); padding-top: 16px; white-space: pre-wrap; overflow-wrap: anywhere;
+  font-size: 1.02rem; line-height: 1.85; color: var(--bad);
+}
+.a.term { font-family: var(--f-display); font-weight: 800; font-size: 1.5rem; color: var(--accent); }
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.btn {
+  font: inherit; font-weight: 700; font-size: 1rem; padding: 14px; border-radius: 10px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+}
+.btn.primary { grid-column: 1 / -1; background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.btn.good { background: var(--good-soft); border-color: var(--good); color: var(--good); }
+.btn.bad { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+.nav { display: flex; justify-content: space-between; gap: 10px; }
+.nav .btn { font-weight: 500; font-size: .9rem; padding: 8px 14px; }
+.hint { font-size: .78rem; color: var(--muted); text-align: center; margin: 0; }
+.done { text-align: center; display: flex; flex-direction: column; gap: 12px; align-items: center; justify-content: center; }
+.done strong { font-family: var(--f-display); font-size: 1.6rem; }
+.list { display: flex; flex-direction: column; gap: 10px; }
+.list section h2 { font-size: .8rem; color: var(--muted); letter-spacing: .1em; margin: 18px 0 6px; font-weight: 500; }
+.item { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+.item b { font-family: var(--f-display); font-size: 1.05rem; display: block; }
+.item div { white-space: pre-wrap; color: var(--bad); overflow-wrap: anywhere; }
+.item.hideans div { filter: blur(6px); cursor: pointer; user-select: none; }
+.item.hideans.peek div { filter: none; }
+.fixtag { display: inline-block; font-size: .72rem; font-weight: 700; padding: 0 8px; border-radius: 4px; letter-spacing: .04em; margin-left: 6px; vertical-align: middle; border: 1px solid var(--warn); color: var(--warn); background: var(--warn-soft); font-family: var(--f-body); }
+.fixtag.content { background: var(--warn); color: var(--surface); }
+.fixnote { font-size: .82rem; line-height: 1.6; color: var(--muted); background: var(--warn-soft); border-left: 3px solid var(--warn); padding: 8px 12px; border-radius: 4px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.item .fixnote { color: var(--muted); filter: none !important; margin-top: 8px; cursor: default; }
+.legend { font-size: .8rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; }
+.settings { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 0 14px; }
+.settings > summary { cursor: pointer; padding: 10px 0; font-weight: 500; display: flex; justify-content: space-between; gap: 10px; align-items: center; list-style: none; }
+.settings > summary::-webkit-details-marker { display: none; }
+.settings > summary::after { content: "▾"; color: var(--muted); }
+.settings[open] > summary::after { content: "▴"; }
+.settings .sum { flex: 1; min-width: 0; text-align: right; font-size: .78rem; color: var(--muted); font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.settings[open] .sum { visibility: hidden; }
+.settings > .controls { padding-bottom: 14px; }
+@media (max-width: 600px) {
+  .wrap { gap: 14px; padding-block: 14px 32px; }
+  .card { min-height: 180px; padding: 20px 18px; }
+  .hint { display: none; }
+  .legend { font-size: .72rem; }
+}
+@media (prefers-reduced-motion: reduce) { .bar > i { transition: none; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <h1>建築環境工学 一問一答</h1>
+    <p>換気・音・熱・湿気・色・光の用語 <span id="total"></span>問</p>
+    <p class="legend"><span><span class="fixtag" style="margin:0">誤字修正</span> 原文の誤字・脱字を直した問題</span><span><span class="fixtag content" style="margin:0">内容修正</span> 原文の内容の誤りを直した問題</span></p>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" id="tab-quiz" role="tab" aria-selected="true">問題</button>
+    <button class="tab" id="tab-list" role="tab" aria-selected="false">一覧</button>
+  </div>
+
+  <div id="view-quiz" class="controls" style="gap:18px">
+    <details class="settings" id="settings">
+    <summary><span>出題・範囲の設定</span><span class="sum" id="sum"></span></summary>
+    <div class="controls">
+      <div class="row"><span class="lbl">出題</span>
+        <button class="chip" id="mode-t2d" aria-pressed="true">用語 → 説明</button>
+        <button class="chip" id="mode-d2t" aria-pressed="false">説明 → 用語</button>
+      </div>
+      <div class="row" id="cats"><span class="lbl">範囲</span></div>
+      <div class="row"><span class="lbl">設定</span>
+        <button class="chip" id="opt-shuffle" aria-pressed="false">シャッフル</button>
+        <button class="chip" id="opt-weak" aria-pressed="false">「まだ」だけ</button>
+        <button class="chip" id="opt-reset" aria-pressed="false">記録をリセット</button>
+      </div>
+    </div>
+    </details>
+
+    <div class="progress"><span id="pos"></span><div class="bar"><i id="barfill"></i></div><span id="score"></span></div>
+
+    <div class="card" id="card">
+      <div class="meta"><span id="cat"></span><span id="st" class="status"></span></div>
+      <div class="q" id="q"></div>
+      <div class="a" id="a" hidden></div><div class="fixnote" id="fn" hidden></div>
+    </div>
+
+    <div class="actions" id="actions">
+      <button class="btn primary" id="reveal">答えを見る</button>
+      <button class="btn bad" id="ng" hidden>× まだ</button>
+      <button class="btn good" id="ok" hidden>○ 覚えた</button>
+    </div>
+    <div class="nav">
+      <button class="btn" id="prev">← 前へ</button>
+      <button class="btn" id="next">次へ →</button>
+    </div>
+    <p class="hint">キーボード：Space 答え表示 ／ 1 まだ ／ 2 覚えた ／ ← → 移動</p>
+  </div>
+
+  <div id="view-list" hidden>
+    <div class="row" style="margin-bottom:6px"><span class="lbl">表示</span>
+      <button class="chip" id="list-hide" aria-pressed="false">答えを隠す</button>
+    </div>
+    <div class="list" id="list"></div>
+  </div>
+</div>
+
+<script>
+const CATS = ["換気・音", "熱・湿気", "色・温熱・伝熱", "光・視覚", "法則・その他", "音響"];
+// [範囲番号, 用語, 説明]  ※原文のまま
+const DATA = [
+[0,"自然換気","機械を用いずに自然の力のみで換気を行う換気方法"],
+[0,"重力換気","室内外に温度差がある時、建物の上部と下部に開口部を設け、温度差によって生じる圧力を利用して換気を行う換気方法"],
+[0,"風力換気","建物外部に風圧力が生じたとき、風上と風下の圧力差を利用して換気を行う換気方法"],
+[0,"機械換気三種類","建物に給気を行う機械と排気を行う機械を取り付けて給排気を行う第一種機械換気\n建物に給気を行う機械をつけて排気は自然に行う第二種機械換気\n建物に排気を行う機械をつけて給気は自然に行う第三種機械換気"],
+[0,"風圧係数","構造物によって異なりそのところの風圧力を求めるときに用いる係数で、風の速度にかける摩擦係数のようなもの"],
+[0,"定在波（定常波）","同じ振幅、周期、速さ、波長の波がお互いに逆方向で重なった時、その場で止まって振動しているように見える状態の波"],
+[0,"音の三属性","音の大きさ（音圧）、音の高さ（周波数）、音色（周波数分布）"],
+[0,"音圧","物体がその場で振動することによって生じる圧力[Pa]"],
+[0,"音の強さ","波が通る垂直な断面積の単位面積内を単位時間に通過するエネルギー[W/㎡＝Ｊ/㎡・ｓ]"],
+[0,"音のエネルギー密度","音場の単位体積あたりに含まれる音のエネルギー[Ｊ/㎥]"],
+[0,"知覚閾","耳で聞くことのできる最小の音の強さ"],
+[0,"ウェーバーフェヒナーの法則","心理量は物理量の対数に比例するという法則"],
+[0,"スティーブンスのべき乗則","心理量の対数と物理量の対数が比例するという法則"],
+[0,"騒音レベル","Ａ特性（耳の感度の良い領域では増幅し、感度の悪い領域では減衰する）のフィルターをかけて測定された音圧"],
+[0,"等ラウドネス曲線","等しい音の大きさと感じる周波数と音圧のマップを等高線として結んだもの"],
+
+[1,"熱伝導率（抵抗も）","物質において温度差がある場合、高い部分から低い部分にかけて熱移動が生じる。この熱移動のしやすさを表す[W/℃・m]\n熱伝導抵抗は熱伝導率の逆数で、熱の移動しにくさを表す[℃・m/W]"],
+[1,"熱貫流率（抵抗も）","温度差のある空間に空間を遮る物体がある場合、その物体の材料の熱の伝えやすさを示す[W/℃・㎡]\n熱貫流抵抗は熱貫流率の逆数で材料の熱の伝えにくさを示す[℃・㎡/W]"],
+[1,"総合熱貫流率","建物の外壁・屋根・床・窓など各部位の熱貫流率に面積を掛けて合計したもの（換気による熱損失を含む）で、室内外温度差1℃あたりに建物全体から逃げる熱量を表す[W/℃]"],
+[1,"熱損失係数","総合熱貫流率を延べ床面積で割った床面積１㎡から逃げ出す熱の量のこと[W/㎡・℃]"],
+[1,"絶対温度","個々の物質の特性に依存しない温度目盛りを理論的に定めた温度[K]"],
+[1,"水蒸気圧","単位体積中の水蒸気量が持つ圧力[Ｐａ]"],
+[1,"飽和状態","空気中の水蒸気量が増えていき、これ以上増えることはないと限界に達した状態"],
+[1,"飽和水蒸気量","飽和状態の水蒸気量[kg]"],
+[1,"絶対湿度","湿り空気中の乾き空気に対する水蒸気の質量比[kg/kg']"],
+[1,"相対湿度","飽和水蒸気量に対する水蒸気量の百分率[%]"],
+[1,"露点温度","相対湿度が100%に達した時の温度[℃]"],
+[1,"乾球温度","乾湿温度計において乾球側が示す温度のこと[℃]"],
+[1,"表面結露","建物内の壁や天井、床などに発生する結露のこと"],
+[1,"内部結露","建物を構成する材料の中で発生する結露"],
+[1,"必要換気量","室内の空気を衛生的に保つために最低限必要な換気量のこと[㎥/ｈ]"],
+[1,"流量係数","開口部の抵抗の度合いを示すもの"],
+
+[2,"色の三属性","色の鮮やかさを表す彩度\n色の明るさを示す明度\n色の種類を表す色相"],
+[2,"マンセル表色系","赤、黄赤、黄、黄緑、緑、青緑、青、青紫、紫、赤紫と循環するように並べ、さらにそれらの色を１から10まで細分化して彩度と明度が感覚的に等間隔になるように段階分けしたもの"],
+[2,"温熱六要素","温度[℃]、湿度[%]、気流[m/s]、放射[℃]、着衣量[clo]、代謝量[W/㎡]"],
+[2,"有効温度","ＥＴと呼ばれ、気温、湿度、気流を用いた温度指標"],
+[2,"作用温度","ＯＴと呼ばれ、気温と放射を用いた温度指標"],
+[2,"平均予測申告","ＰＭＶと呼ばれ、温熱六要素すべてを含む総合快適指標"],
+[2,"新有効温度","ＥＴ*とよばれ、温熱六要素を考慮し、平均予測申告に比べ、被験者による申告ではなく、温熱生理学に基づいて理論的に構築された指標"],
+[2,"標準新有効温度","代謝量１met"],
+[2,"熱容量","物質の温度を１Ｋ上げるために必要な熱量[Ｊ／Ｋ]"],
+[2,"比熱（２つ）","物質１ｋｇの温度を１Ｋ上げるために必要な熱量で、その物体の熱容量を質量で割ったものが質量比熱[Ｊ／Ｋ・ｋｇ]\n物質１㎥の温度を１Ｋ上げるために必要な熱量で、その物体の熱容量を体積で割ったものが体積比熱[Ｊ／Ｋ・㎥]"],
+[2,"伝熱三態","固体などの静止物体中の伝熱\n液体や気体などの物体の移動に伴う伝熱\n相互に対面する物体間の電磁波による伝熱"],
+[2,"熱伝達率（抵抗も）","単位時間、単位面積、温度差当たりの伝熱量で熱エネルギーの伝えやすさ[W/℃・㎡]\n熱伝達抵抗は熱伝達率の逆数で、熱エネルギーの伝わりにくさを示す[℃・㎡/W]"],
+
+[3,"暗順応","桿状体が主に機能している状態"],
+[3,"明順応","錐状体が主に機能している状態"],
+[3,"視感度","目の感度"],
+[3,"プルキンエ現象","明るい場所では赤が鮮やかに遠くまで見えて、青は黒ずんで見える、逆に暗い場所では青が明るく見えるなどの現象"],
+[3,"光束","単位時間当たりの放射束（光のエネルギー量[W]）を視感度に基づいて重みづけした量[lm]"],
+[3,"照度","対象点を含む微小要素の単位面積当たりの入射光束[lx=lm/㎡]"],
+[3,"輝度","対象面の微小要素の見掛け面積当たりの光束密度[nt=cd/㎡]"],
+[3,"光度","ある立体角における微小要素を通過する単位立体角あたりの光束の量[cd=lm/sr]"],
+[3,"光束発散度","対象点を含む微小要素の単位面積当たりの発散光束[rlx=lm/㎡]"],
+[3,"法線面照度","ある光の進行方向に対して垂直な面の照度[lx]"],
+[3,"均斉度","明るさの分布を示す指標として室内の最小照度を平均照度で割ったもの"],
+[3,"グレア","視野内に極端に輝度の高い点があると対象物が見えづらくなり、疲労や不快感などが引き起こされる現象のこと\n視線近くに高輝度部がある場合直接グレア、遠くにある場合間接グレア、ある物体の表面から反射されたものを反射グレアという\n視認性が損なわれるグレアを減能グレア\n不快感が引き起こされるグレアを不快グレア"],
+[3,"グレアが起こる原因","視線前の光源の距離が近い、輝度が高い、立体角が大きい、周囲が暗い"],
+[3,"明視性","物体の持つ形や色などの理解のしやすさ、つまり見やすさのこと"],
+[3,"明視四要素","大きさ、明るさ、対比、時間"],
+
+[4,"パッシブ制御","制御すべき物理量を必要な箇所において、エネルギーを生成させることなく都合の良い物理量に制御する方法"],
+[4,"アクティブ制御","必要な物理量を室内において、エネルギーを生成させて必要な物理量にする方法"],
+[4,"ホイヘンスの原理","素元波に共通に接する面が次の瞬間の波面になるという原理"],
+[4,"回折","波が進行方向にある障害物の陰になるところまで回り込む現象"],
+[4,"シャルルの法則","一定量の気体の体積は温度が下がるにつれて収縮し、この関係は気体の状態でほぼ直線関係となる法則"],
+[4,"熱量の保存則","高温の物体が失った熱量は低温の物体が得た熱量と同じという法則"],
+[4,"エネルギー保存則","エネルギーがある形態からほかの形態へ変換する前後でそのエネルギーの総量は変わらないという法則\n別名はベルヌーイの法則"],
+[4,"質量保存則","化学反応前の物質の全質量と化学反応後の物質の全質量の総和は等しく反応前後においてその差は出ないという法則"],
+[4,"温室効果","大気が、大気がないときに比べて地球表面温度を高めている効果"],
+[4,"気圧","海水面での空気の圧力を単位とした圧力単位[Pa]"],
+[4,"桿状体","主に弱い光に対して反応する網膜上に存在するもの"],
+[4,"錐状体","主に明るい光に対して反応する網膜上に存在するもの"],
+[4,"可視光線","人の目に見える光の電磁波の領域で380～780nmの範囲\n780nm以上は赤外線　380nm以下は紫外線"],
+[4,"閾値","知覚できる最小の物理量"],
+
+[5,"自由音場","受音点には音源からの直接音しか到達せず、反射音のないような場"],
+[5,"拡散音場","反射音が数多く存在して、直接音の影響が無視できるような場"],
+[5,"透過損失","壁通過前と壁通過後の音圧のレベル差を表すもの"],
+[5,"等価騒音レベル","騒音レベルの時間的な変動に対して、このエネルギー平均の手順を当てはめたもの"],
+[5,"逆二乗則","自由音場では音は球面上に広がり、エネルギー密度は距離の二乗に反比例する"],
+[5,"音響パワーレベル","音響における音の全エネルギーをレベルで表したもの"],
+[5,"質量則","透過損失は周波数と面密度の積の対数に比例するという法則"],
+[5,"残響時間","音源がやんでから空間の音エネルギー密度が１/（１０＾6）になる時間"],
+[5,"アイリングの法則","残響時間の予測式"],
+];
+
+// 原文から直した問題（用語 → [種類, 元の表記]）
+const FIXES = {
+"重力換気": ["誤字", "元：「換気行う」→「換気を行う」"],
+"機械換気三種類": ["誤字", "元：用語が「機会換気三種類」→「機械換気三種類」"],
+"定在波（定常波）": ["誤字", "元：「早さ」→「速さ」"],
+"音のエネルギー密度": ["誤字", "元：単位が「[Ｊ/㎡]」→「[Ｊ/㎥]」（体積あたりなので㎥）"],
+"スティーブンスのべき乗則": ["誤字", "元：用語が「べき乗測」→「べき乗則」"],
+"熱伝導率（抵抗も）": ["誤字", "元：「熱伝達抵抗は熱伝導率の逆数」→「熱伝導抵抗は熱伝導率の逆数」"],
+"絶対湿度": ["誤字", "元：単位が「[kg/k']」→「[kg/kg']」"],
+"露点温度": ["誤字", "元：用語が「露店温度」→「露点温度」"],
+"流量係数": ["誤字", "元：用語が「流量計数」→「流量係数」"],
+"マンセル表色系": ["誤字", "元：「再度と明度がかんかん区的に」→「彩度と明度が感覚的に」"],
+"平均予測申告": ["誤字", "元：「すべて含む」→「すべてを含む」"],
+"比熱（２つ）": ["誤字", "元：「その物体委の熱容量を退席で割った」→「その物体の熱容量を体積で割った」"],
+"グレアが起こる原因": ["誤字", "元：文末に「、」があった→削除"],
+"シャルルの法則": ["誤字", "元：「この関係物体が気体の常態で」→「この関係は気体の状態で」"],
+"可視光線": ["誤字", "元：「人が目に見える」→「人の目に見える」"],
+"質量則": ["誤字", "元：「面密度の席の対数」→「面密度の積の対数」"],
+"総合熱貫流率": ["内容", "元：「対流熱伝達率と放射熱伝達率の和で建物や住宅の断熱性能を表す指標[W/℃・㎡]」\n→ これは「総合熱伝達率」の説明なので、総合熱貫流率の説明に書き換えました（熱損失係数の説明「総合熱貫流率を延べ床面積で割った」とつながる内容）"],
+"法線面照度": ["内容", "元：単位が「[cd]」→「[lx]」（照度の単位はlx。cdは光度の単位）"],
+"光束発散度": ["内容", "元：単位が「[rlx/㎡]」→「[rlx=lm/㎡]」（rlx自体がlm/㎡なので）"],
+};
+const fixOf = i => FIXES[DATA[i][1]];
+function fixTag(f) {
+  const t = document.createElement("span");
+  t.className = "fixtag" + (f[0] === "内容" ? " content" : "");
+  t.textContent = f[0] + "修正";
+  return t;
+}
+for (const k in FIXES) if (!DATA.some(d => d[1] === k)) console.warn("FIXES key not found:", k);
+
+const $ = id => document.getElementById(id);
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+let marks = store.get("kq-marks", {});      // {index: "ok"|"ng"}
+let mode = store.get("kq-mode", "t2d");
+let selCats = new Set(store.get("kq-cats", CATS.map((_, i) => i)));
+let shuffle = false, weakOnly = false;
+let deck = [], pos = 0, revealed = false;
+
+$("total").textContent = DATA.length;
+
+// category chips
+CATS.forEach((name, i) => {
+  const b = document.createElement("button");
+  b.className = "chip"; b.id = "cat-" + i;
+  const n = DATA.filter(d => d[0] === i).length;
+  b.textContent = name + " " + n;
+  b.addEventListener("click", () => {
+    if (selCats.has(i) && selCats.size > 1) selCats.delete(i); else selCats.add(i);
+    store.set("kq-cats", [...selCats]); build();
+  });
+  $("cats").appendChild(b);
+});
+const allBtn = document.createElement("button");
+allBtn.className = "chip"; allBtn.id = "cat-all"; allBtn.textContent = "全部";
+allBtn.addEventListener("click", () => { selCats = new Set(CATS.map((_, i) => i)); store.set("kq-cats", [...selCats]); build(); });
+$("cats").appendChild(allBtn);
+
+function build() {
+  deck = DATA.map((d, i) => i).filter(i => selCats.has(DATA[i][0]) && (!weakOnly || marks[i] !== "ok"));
+  if (shuffle) for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+  pos = 0; syncChips(); render();
+}
+function syncChips() {
+  const catTxt = selCats.size === CATS.length ? "全範囲" : [...selCats].sort().map(i => CATS[i]).join("・");
+  $("sum").textContent = (mode === "t2d" ? "用語→説明" : "説明→用語") + "／" + catTxt + (shuffle ? "／シャッフル" : "") + (weakOnly ? "／まだだけ" : "");
+  CATS.forEach((_, i) => $("cat-" + i).setAttribute("aria-pressed", selCats.has(i)));
+  $("cat-all").setAttribute("aria-pressed", selCats.size === CATS.length);
+  $("mode-t2d").setAttribute("aria-pressed", mode === "t2d");
+  $("mode-d2t").setAttribute("aria-pressed", mode === "d2t");
+  $("opt-shuffle").setAttribute("aria-pressed", shuffle);
+  $("opt-weak").setAttribute("aria-pressed", weakOnly);
+}
+function render() {
+  revealed = false;
+  const inScope = DATA.map((d, i) => i).filter(i => selCats.has(DATA[i][0]));
+  const okN = inScope.filter(i => marks[i] === "ok").length;
+  $("score").textContent = "覚えた " + okN + " / " + inScope.length;
+  const card = $("card");
+  if (!deck.length) {
+    card.className = "card done";
+    card.innerHTML = '<strong>全部覚えました</strong><span>「まだ」だけモードで残りはありません。設定を変えて続けてください。</span>';
+    $("pos").textContent = "0 / 0"; $("barfill").style.width = "100%";
+    $("actions").hidden = true; return;
+  }
+  if (pos >= deck.length) {
+    const ng = deck.filter(i => marks[i] === "ng").length;
+    card.className = "card done";
+    card.innerHTML = '<strong>1周しました</strong><span>この範囲で「まだ」は ' + ng + ' 問です。</span>' +
+      '<div class="row" style="justify-content:center"><button class="btn primary" id="again" style="grid-column:auto">もう1周</button>' +
+      (ng ? '<button class="btn bad" id="againweak">「まだ」だけ解く</button>' : '') + '</div>';
+    $("again").onclick = () => build();
+    if (ng) $("againweak").onclick = () => { weakOnly = true; build(); };
+    $("pos").textContent = deck.length + " / " + deck.length; $("barfill").style.width = "100%";
+    $("actions").hidden = true; return;
+  }
+  if (!$("q")) {
+    card.className = "card";
+    card.innerHTML = '<div class="meta"><span id="cat"></span><span id="st" class="status"></span></div><div class="q" id="q"></div><div class="a" id="a" hidden></div><div class="fixnote" id="fn" hidden></div>';
+  }
+  card.className = "card";
+  $("actions").hidden = false;
+  const i = deck[pos], [c, term, desc] = DATA[i];
+  const f = fixOf(i);
+  $("cat").textContent = CATS[c] + "　No." + (i + 1);
+  if (f) $("cat").appendChild(fixTag(f));
+  $("fn").textContent = f ? f[1] : ""; $("fn").hidden = true;
+  const st = $("st");
+  st.textContent = marks[i] === "ok" ? "覚えた" : marks[i] === "ng" ? "まだ" : "";
+  st.className = "status " + (marks[i] || "");
+  const q = $("q"), a = $("a");
+  if (mode === "t2d") { q.textContent = term; q.className = "q"; a.textContent = desc; a.className = "a"; }
+  else { q.textContent = desc; q.className = "q long"; a.textContent = term; a.className = "a term"; }
+  a.hidden = true;
+  $("reveal").hidden = false; $("ok").hidden = true; $("ng").hidden = true;
+  $("pos").textContent = (pos + 1) + " / " + deck.length;
+  $("barfill").style.width = (pos / deck.length * 100) + "%";
+}
+function reveal() {
+  if (!$("a") || pos >= deck.length) return;
+  revealed = true; $("a").hidden = false;
+  if (fixOf(deck[pos])) $("fn").hidden = false;
+  $("reveal").hidden = true; $("ok").hidden = false; $("ng").hidden = false;
+}
+function grade(v) {
+  if (!revealed) return;
+  marks[deck[pos]] = v; store.set("kq-marks", marks);
+  pos++; render();
+}
+$("reveal").onclick = reveal;
+$("card").addEventListener("click", e => { if (!revealed && e.target.closest("#q, .meta")) reveal(); });
+$("ok").onclick = () => grade("ok");
+$("ng").onclick = () => grade("ng");
+$("prev").onclick = () => { if (pos > 0) { pos--; render(); } };
+$("next").onclick = () => { if (pos < deck.length) { pos++; render(); } };
+$("mode-t2d").onclick = () => { mode = "t2d"; store.set("kq-mode", mode); syncChips(); render(); };
+$("mode-d2t").onclick = () => { mode = "d2t"; store.set("kq-mode", mode); syncChips(); render(); };
+$("opt-shuffle").onclick = () => { shuffle = !shuffle; build(); };
+$("opt-weak").onclick = () => { weakOnly = !weakOnly; build(); };
+let resetArmed = false;
+$("opt-reset").onclick = () => {
+  const b = $("opt-reset");
+  if (!resetArmed) { resetArmed = true; b.textContent = "もう一度押すとリセット"; setTimeout(() => { resetArmed = false; b.textContent = "記録をリセット"; }, 3000); return; }
+  resetArmed = false; b.textContent = "記録をリセット"; marks = {}; store.set("kq-marks", marks); build(); renderList();
+};
+document.addEventListener("keydown", e => {
+  if ($("view-quiz").hidden || e.target.closest("input, textarea")) return;
+  if (e.key === " " || e.key === "Enter") { if (e.target.tagName === "BUTTON" && e.key === "Enter") return; e.preventDefault(); revealed ? null : reveal(); }
+  else if (e.key === "1") grade("ng");
+  else if (e.key === "2") grade("ok");
+  else if (e.key === "ArrowLeft") $("prev").click();
+  else if (e.key === "ArrowRight") $("next").click();
+});
+
+// list view
+let listHide = false;
+function renderList() {
+  const root = $("list"); root.innerHTML = "";
+  CATS.forEach((name, c) => {
+    const sec = document.createElement("section");
+    const h = document.createElement("h2"); h.textContent = name; sec.appendChild(h);
+    DATA.forEach((d, i) => {
+      if (d[0] !== c) return;
+      const it = document.createElement("div"); it.className = "item" + (listHide ? " hideans" : "");
+      const b = document.createElement("b"); b.textContent = d[1];
+      const f = fixOf(i); if (f) b.appendChild(fixTag(f));
+      const p = document.createElement("div"); p.textContent = d[2];
+      p.addEventListener("click", () => it.classList.toggle("peek"));
+      it.append(b, p);
+      if (f) { const n = document.createElement("p"); n.className = "fixnote"; n.textContent = f[1]; n.style.margin = "8px 0 0"; it.appendChild(n); }
+      sec.appendChild(it);
+    });
+    root.appendChild(sec);
+  });
+}
+$("list-hide").onclick = () => { listHide = !listHide; $("list-hide").setAttribute("aria-pressed", listHide); renderList(); };
+function showTab(t) {
+  $("tab-quiz").setAttribute("aria-selected", t === "quiz");
+  $("tab-list").setAttribute("aria-selected", t === "list");
+  $("view-quiz").hidden = t !== "quiz"; $("view-list").hidden = t !== "list";
+}
+$("tab-quiz").onclick = () => showTab("quiz");
+$("tab-list").onclick = () => showTab("list");
+
+renderList();
+build();
+if (window.matchMedia && matchMedia("(min-width: 601px)").matches) $("settings").open = true;
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+}
+</script>
+</body>
+</html>
