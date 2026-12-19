@@ -1,6 +1,6 @@
 // オフラインでも使えるようにアプリのファイルを端末に保存する
 // 問題を直したら VERSION の数字を上げると、スマホ側も新しい内容に切り替わる
-const VERSION = "v2";
+const VERSION = "v3";
 const CACHE = "kankyo-quiz-" + VERSION;
 const FILES = [
   "./",
